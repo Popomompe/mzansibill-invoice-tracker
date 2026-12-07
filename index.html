@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MzansiBill - Quotes, Invoices &amp; VAT Tracker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">R</span><div><h1>MzansiBill</h1><small>Quotes, invoices &amp; 15% VAT</small></div></div>
+  <button id="newBtn" class="btn primary">+ New Quote / Invoice</button>
+</header>
+
+<main>
+  <section class="stats" id="stats"></section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search client, email or number…">
+    <select id="typeFilter"><option value="">Quotes &amp; Invoices</option><option value="Invoice">Invoices only</option><option value="Quote">Quotes only</option></select>
+    <select id="statusFilter"><option value="">All statuses</option><option>Draft</option><option>Unpaid</option><option>Paid</option><option>Overdue</option><option>Sent</option><option>Accepted</option></select>
+  </section>
+
+  <section id="list" class="list"></section>
+</main>
+
+<dialog id="formDialog">
+  <form id="docForm" autocomplete="off">
+    <div class="dlg-head"><h2 id="formTitle">New document</h2><button type="button" class="x" data-close="formDialog" aria-label="Close">×</button></div>
+    <div class="seg" id="typeSeg">
+      <label><input type="radio" name="type" value="Invoice" checked><span>Invoice</span></label>
+      <label><input type="radio" name="type" value="Quote"><span>Quote</span></label>
+    </div>
+    <div class="grid">
+      <label>Client name<input name="client" required></label>
+      <label>Client email<input name="email" type="email" required></label>
+      <label>Number<input name="number" readonly></label>
+      <label>Status<select name="status"></select></label>
+      <label>Issue date<input name="issued" type="date" required></label>
+      <label>Due / valid until<input name="due" type="date" required></label>
+    </div>
+    <h3>Line items</h3>
+    <div id="items"></div>
+    <button type="button" id="addItem" class="btn ghost">+ Add line</button>
+    <label class="notes">Notes (optional)<textarea name="notes" rows="2" placeholder="Banking details, thank-you note…"></textarea></label>
+    <div class="totals">
+      <div><span>Subtotal</span><b id="tSub">R 0.00</b></div>
+      <div><span>VAT (15%)</span><b id="tVat">R 0.00</b></div>
+      <div class="grand"><span>Total</span><b id="tTot">R 0.00</b></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn ghost" data-close="formDialog">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="viewDialog">
+  <div class="dlg-head"><h2>Preview</h2><button type="button" class="x" data-close="viewDialog" aria-label="Close">×</button></div>
+  <div id="preview"></div>
+  <div class="dlg-foot"><button class="btn ghost" data-close="viewDialog">Close</button><button class="btn primary" id="printBtn">🖨 Print / Save as PDF</button></div>
+</dialog>
+
+<div id="printArea"></div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
